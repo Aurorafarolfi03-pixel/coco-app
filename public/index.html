@@ -536,9 +536,9 @@ $('notifBtn').onclick=enablePush;
 // ---------- login e avvio ----------
 function showLogin(){$('login').hidden=false;online=false}
 $('loginF').onsubmit=async e=>{e.preventDefault();$('loginE').textContent='';const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('loginP').value})});if(r.ok){$('login').hidden=true;start()}else $('loginE').textContent='Password sbagliata'};
-async function start(){try{await reload();online=true}catch(e){if(e.code!=='login')toast('Non riesco a caricare i dati: '+e.message);return}
+async function start(){try{await reload();online=true}catch(e){if(e.code!=='login'){const m='Non riesco a caricare i dati: '+e.message;$('brief').textContent=m;$('mails').innerHTML=$('cal').innerHTML=`<li class="mute">${esc(m)}</li>`;api('/api/health').then(h=>{$('brief').textContent=m+' | Controllo: '+h.checks.map(c=>c.name+' '+(c.ok?'ok':'NO'+(c.error?' ('+c.error+')':''))).join(', ')}).catch(()=>{})}return}
  const q=new URLSearchParams(location.search);if(q.get('google')){toast(q.get('google')==='ok'?'Google collegato!':'Collegamento Google non riuscito');history.replaceState(null,'','/'+location.hash)}
- api('/api/gmail?what=status').then(r=>{$('gBtn').hidden=r.connected;if(r.connected){loadMail();loadCal()}else{$('mails').innerHTML=$('cal').innerHTML='<li class="mute">Premi "Collega Google" in alto.</li>'}}).catch(()=>{});
+ api('/api/gmail?what=status').then(r=>{$('gBtn').hidden=r.connected;if(r.connected){loadMail();loadCal()}else{$('mails').innerHTML=$('cal').innerHTML='<li class="mute">Premi "Collega Google" in alto.</li>'}}).catch(e=>{$('mails').innerHTML=$('cal').innerHTML=`<li class="mute">Errore: ${esc(e.message)}</li>`});
  if('serviceWorker' in navigator&&'PushManager' in window){const reg=await navigator.serviceWorker.getRegistration();const sub=await reg?.pushManager.getSubscription().catch(()=>null);$('notifBtn').hidden=!!sub&&Notification.permission==='granted'}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 start();
