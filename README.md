@@ -13,11 +13,11 @@ Ci vuole circa un'ora. Segui i passi in ordine e tieni aperta una nota dove inco
 2. **New project**: nome `coco`, scegli una password per il database (salvala), regione **London**. Premi **Create**.
 3. Quando è pronto, nel menu a sinistra apri **SQL Editor**.
 4. Apri il file `supabase.sql` di questo progetto, copia tutto, incollalo e premi **Run**. Deve dire *Success*.
-5. Vai in **Project Settings → API** e copia nella tua nota:
-   - **Project URL** → sarà `SUPABASE_URL`
-   - la chiave **service_role** (premi *Reveal*) → sarà `SUPABASE_SERVICE_KEY`
+5. Vai in **Project Settings → API Keys** e copia nella tua nota:
+   - la chiave sotto **Secret keys** (inizia con `sb_secret_`) → sarà `SUPABASE_SERVICE_KEY`
+   - l'indirizzo del progetto, `https://<id-del-progetto>.supabase.co` (lo trovi in **Project Settings → Data API**) → sarà `SUPABASE_URL`
 
-   ⚠️ La chiave service_role è segreta: non mandarla a nessuno.
+   ⚠️ La chiave secret è segreta: non mandarla a nessuno.
 
 ## Passo 2 — Gemini (il cervello di Coco, gratis)
 
