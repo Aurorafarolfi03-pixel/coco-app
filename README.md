@@ -78,6 +78,15 @@ A questo punto l'app funziona già (tranne Gmail e Calendar). Puoi aprirla ed en
 - **Mac (Chrome):** icona di installazione a destra nella barra dell'indirizzo → **Installa**.
 - **iPhone (Safari):** apri l'app → **Condividi** → **Aggiungi alla schermata Home**. Aprila dall'icona di Coco e premi **Attiva notifiche**.
 
+## Passo 7 — Coco su Telegram (ti scrive lei per prima)
+
+1. Su Telegram apri **@BotFather**, scrivi `/newbot`, scegli un nome (es. `Coco`) e un nome utente che finisce con `bot` (es. `coco_aurora_bot`).
+2. BotFather ti dà un **token** (tipo `123456:ABC...`). Copialo.
+3. Su Vercel → progetto → **Settings → Environment Variables** aggiungi `TELEGRAM_BOT_TOKEN` con quel token, poi **Deployments → ⋯ → Redeploy**.
+4. Apri l'app di Coco e premi **Collega Telegram**, poi **Apri Coco su Telegram** e premi **Avvia**.
+
+Da quel momento Coco ti scrive ogni mattina e ogni sera, e puoi chattarci quando vuoi.
+
 ---
 
 ## Cosa fa Coco da sola
